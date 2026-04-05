@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://crhitjygqkss8"]
+
+[ext_resource type="Script" uid="uid://cjqoyeyv5lfhf" path="res://scenes/player/player.gd" id="1_8afob"]
+[ext_resource type="Texture2D" uid="uid://b4k62hce5k610" path="res://assets/sprites/tilemap.png" id="2_dovo2"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dovo2"]
+
+[node name="Player" type="CharacterBody2D" unique_id=1751694258]
+script = ExtResource("1_8afob")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1163869415]
+texture = ExtResource("2_dovo2")
+region_enabled = true
+region_rect = Rect2(0, 136, 16, 16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=541795783]
+shape = SubResource("RectangleShape2D_dovo2")
