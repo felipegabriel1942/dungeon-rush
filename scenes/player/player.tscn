@@ -5,6 +5,96 @@
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dovo2"]
 
+[sub_resource type="Animation" id="Animation_gmlin"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("WeaponContainer:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(8, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("WeaponContainer:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_lvxji"]
+resource_name = "attack_left"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("WeaponContainer:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.20000002, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-8, 0), Vector2(-15, -8), Vector2(-15, 8), Vector2(-8, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("WeaponContainer:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.19999999, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [-0.7906341511534315, -2.0943951023931953, 0.0]
+}
+
+[sub_resource type="Animation" id="Animation_dovo2"]
+resource_name = "attack_right"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("WeaponContainer:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(8, 1), Vector2(15, -8), Vector2(15, 8), Vector2(8, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("WeaponContainer:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.2, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.8552113, 2.0943951023931953, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_gmlin"]
+_data = {
+&"RESET": SubResource("Animation_gmlin"),
+&"attack_left": SubResource("Animation_lvxji"),
+&"attack_right": SubResource("Animation_dovo2")
+}
+
 [node name="Player" type="CharacterBody2D" unique_id=1751694258]
 script = ExtResource("1_8afob")
 
@@ -15,3 +105,15 @@ region_rect = Rect2(0, 136, 16, 16)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=541795783]
 shape = SubResource("RectangleShape2D_dovo2")
+
+[node name="WeaponContainer" type="Node2D" parent="." unique_id=1343895092]
+position = Vector2(8, 0)
+
+[node name="WeaponSprite" type="Sprite2D" parent="WeaponContainer" unique_id=742196383]
+texture = ExtResource("2_dovo2")
+flip_h = true
+region_enabled = true
+region_rect = Rect2(136, 136, 16, 16)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2013701391]
+libraries/ = SubResource("AnimationLibrary_gmlin")
